@@ -33,6 +33,7 @@ import { HeroSection } from './components/landing/HeroSection';
 
 import { CreateEventModal } from './components/eventForm/CreateEventModal';
 import { BudgetDashboard } from './components/dashboard/BudgetDashboard';
+import { EventIntelligenceLab } from './components/dashboard/EventIntelligenceLab';
 
 import { FoodMenuBuilder } from './components/planners/FoodMenuBuilder';
 import { DecorationPlanner } from './components/planners/DecorationPlanner';
@@ -1660,6 +1661,8 @@ export const App: React.FC = () => {
                 handleFixMyBudget
               }
             />
+
+            <EventIntelligenceLab event={event} />
 
             <section
               id="planners-section"
