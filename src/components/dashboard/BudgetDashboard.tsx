@@ -193,8 +193,18 @@ export const BudgetDashboard: React.FC<BudgetDashboardProps> = ({
   return (
     <section
       id="dashboard-section"
-      className="space-y-8 py-8 sm:py-12"
+      className="space-y-6 py-8 sm:py-12"
     >
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-[10px] font-black uppercase tracking-[0.24em] text-[#d6b36a]">Live planning workspace</p>
+          <h2 className="mt-1 text-2xl font-black tracking-[-0.04em] text-[#f4f0e7] sm:text-3xl">Your event command center</h2>
+          <p className="mt-1 text-xs text-[#858b84]">Every rupee, guest and category in one view.</p>
+        </div>
+        <div className="hidden rounded-full border border-white/[0.08] bg-white/[0.025] px-3 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#8e958d] sm:block">
+          Budget intelligence active
+        </div>
+      </div>
       {/* EVENT DETAILS */}
 
       <div className="relative overflow-hidden rounded-[26px] border border-[#d7c7aa] bg-gradient-to-r from-[#211a12] via-[#2c2419] to-[#17130e] p-5 shadow-[0_18px_50px_rgba(43,32,20,0.18)] sm:p-6">
@@ -270,7 +280,7 @@ export const BudgetDashboard: React.FC<BudgetDashboardProps> = ({
       </div>
 
       {hasBudgetIssue && (
-        <div className="rounded-[22px] border border-[#d79c94] bg-gradient-to-r from-[#fff0ed] via-[#fff6f2] to-[#f8e6df] p-4 shadow-[0_12px_32px_rgba(128,62,51,0.08)]">
+        <div className="rounded-[22px] border border-[#d79c94] bg-gradient-to-r from-[#241614] via-[#211817] to-[#171211] p-4 shadow-[0_12px_32px_rgba(128,62,51,0.08)]">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#a45b52]">Budget Rescue</p>
@@ -293,7 +303,7 @@ export const BudgetDashboard: React.FC<BudgetDashboardProps> = ({
 
       {/* KPI CARDS */}
 
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
         <div className="rounded-2xl border border-[#ddd0bb] bg-[#fffaf1] p-4 shadow-[0_8px_24px_rgba(64,47,28,0.06)] sm:p-5">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#877966]">
@@ -496,7 +506,7 @@ export const BudgetDashboard: React.FC<BudgetDashboardProps> = ({
             </div>
           </div>
         ) : (
-          <div className="rounded-[26px] border border-[#c6ceb1] bg-gradient-to-r from-[#f5f5e9] via-[#fbf9f0] to-[#f1f1e3] p-5 shadow-[0_12px_35px_rgba(71,83,47,0.07)]">
+          <div className="rounded-[26px] border border-[#c6ceb1] bg-gradient-to-r from-[#151c18] via-[#141b17] to-[#101513] p-5 shadow-[0_12px_35px_rgba(71,83,47,0.07)]">
             <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
               <div className="flex items-start gap-3">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#91a169]/25 bg-[#cfd7b7]/30">
