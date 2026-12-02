@@ -1,13 +1,5 @@
 import React from 'react';
-import {
-  ArrowRight,
-  Sparkles,
-  ShieldCheck,
-  TrendingUp,
-  MessageCircle,
-  Zap,
-  LayoutDashboard,
-} from 'lucide-react';
+import { ArrowRight, Sparkles, ShieldCheck, TrendingUp, MessageCircle, Zap, LayoutDashboard, Users, Wallet, ScanLine } from 'lucide-react';
 
 interface HeroSectionProps {
   onOpenCreateModal: () => void;
@@ -16,164 +8,92 @@ interface HeroSectionProps {
   onScrollToDashboard: () => void;
 }
 
-const HeroSection: React.FC<HeroSectionProps> = ({
-  onOpenCreateModal,
-  onLoadDemo,
-  hasActiveEvent,
-  onScrollToDashboard,
-}) => {
-  return (
-    <section id="hero-section" className="relative overflow-hidden py-20 sm:py-28 lg:py-32">
-      
-      {/* Luxury background glow */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 left-1/2 h-[420px] w-[700px] -translate-x-1/2 rounded-full bg-[#d8b97b]/20 blur-[120px]" />
-        
-        <div className="absolute right-[-120px] top-32 h-[320px] w-[320px] rounded-full bg-emerald-500/10 blur-[100px]" />
-        
-        <div className="absolute bottom-[-160px] left-[-100px] h-[360px] w-[360px] rounded-full bg-[#b88732]/10 blur-[110px]" />
-      </div>
+const HeroSection: React.FC<HeroSectionProps> = ({ onOpenCreateModal, onLoadDemo, hasActiveEvent, onScrollToDashboard }) => (
+  <section id="hero-section" className="relative overflow-hidden py-12 sm:py-16 lg:py-20">
+    <div className="pointer-events-none absolute inset-0">
+      <div className="hero-orbit absolute left-[8%] top-20 h-40 w-40 rounded-full border border-[#d9b56b]/10 bg-[#d9b56b]/[.025] blur-[.2px]" />
+      <div className="absolute -top-40 left-1/2 h-[600px] w-[850px] -translate-x-1/2 rounded-full bg-[#d9b56b]/[.08] blur-[130px]" />
+      <div className="absolute right-[-12%] top-[35%] h-[420px] w-[420px] rounded-full bg-emerald-500/[.035] blur-[120px]" />
+    </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-        {/* Tagline */}
-        <div className="mb-8 flex justify-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#9b7228]/40 bg-[#211b15] px-5 py-2.5 shadow-lg shadow-[#211b15]/15">
-            
-            <Sparkles className="h-4 w-4 text-[#e0bd69]" />
-            
-            <span className="text-xs font-extrabold tracking-wide text-[#f7e7bd] sm:text-sm">
-              You set the budget. We plan the celebration.
-            </span>
-
-          </div>
-        </div>
-
-        {/* Hero Content */}
-        <div className="mx-auto max-w-6xl text-center">
-          <div className="mx-auto mb-7 flex max-w-fit items-center gap-2 rounded-full border border-[#d6b36a]/20 bg-white/[0.035] px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-[#d6b36a] shadow-[0_12px_40px_rgba(0,0,0,.18)]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#d6b36a] shadow-[0_0_12px_rgba(214,179,106,.8)]" />
+    <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
+        <div>
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#d9b56b]/20 bg-[#d9b56b]/[.055] px-3 py-1.5 text-[9px] font-black uppercase tracking-[.2em] text-[#e6cb87]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#e8ca7e] shadow-[0_0_14px_rgba(232,202,126,.8)]" />
             Intelligent event planning · Ahmedabad
           </div>
 
-          {/* Main Heading */}
-          <h1 className="text-4xl font-black leading-[0.98] tracking-[-0.055em] text-[#f4f0e7] sm:text-6xl lg:text-[88px]">
-            
-            PLAN THE EVENT.
-
-            <span className="mt-2 block bg-gradient-to-r from-[#a67c3d] via-[#f1d38a] to-[#b78c4d] bg-clip-text text-transparent">
-              NOT THE OVERSPENDING.
-            </span>
-
+          <h1 className="mt-7 max-w-4xl text-[46px] font-black leading-[.94] tracking-[-.065em] text-[#f5f1e8] sm:text-[68px] lg:text-[86px]">
+            Your budget.
+            <span className="block gold-gradient-text">Your celebration.</span>
+            <span className="block text-[#767e78]">Zero chaos.</span>
           </h1>
 
-          {/* Description */}
-          <p className="mx-auto mt-7 max-w-3xl text-base font-medium leading-relaxed text-[#aeb1a9] sm:text-lg lg:text-xl">
-            
-            Give us your budget and guest list.{' '}
-            
-            <span className="font-black text-[#f1d38a]">
-              EventBudget
-            </span>{' '}
-            
-            turns it into a realistic, itemized event plan with smart
-            category allocations and local Ahmedabad vendor connections.
-
+          <p className="mt-7 max-w-2xl text-sm leading-7 text-[#929a94] sm:text-base">
+            EventBudget turns a single number into a practical event plan — categories, guest impact, safety buffer, planners and vendor-ready decisions.
           </p>
 
-          {/* Buttons */}
-          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <button
-              onClick={onOpenCreateModal}
-              className="group inline-flex min-w-[235px] items-center justify-center gap-3 rounded-2xl border border-[#d6b36a]/50 bg-gradient-to-r from-[#b7832b] via-[#e0bd69] to-[#b7832b] px-7 py-4 text-sm font-black tracking-wide text-[#15120d] shadow-[0_16px_45px_rgba(214,179,106,.16)] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_20px_60px_rgba(214,179,106,.24)]"
-            >
-              PLAN MY EVENT
-              <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <button onClick={onOpenCreateModal} className="group inline-flex items-center justify-center gap-3 rounded-2xl border border-[#e5c77d]/50 bg-[#e1bd69] px-6 py-4 text-xs font-black uppercase tracking-[.14em] text-[#17130d] shadow-[0_18px_50px_rgba(217,181,107,.13)] hover:-translate-y-1 hover:bg-[#f0d38b]">
+              Build my event <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
             </button>
-
-            <button
-              onClick={onLoadDemo}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.045] px-4 py-3 text-xs font-black uppercase tracking-[0.18em] text-[#d9dcd5] transition hover:border-[#d6b36a]/40 hover:bg-white/[0.07]"
-            >
-              <Zap className="h-4 w-4 text-[#e0bd69]" />
-              Try Demo
+            <button onClick={onLoadDemo} className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/[.09] bg-white/[.035] px-6 py-4 text-xs font-black uppercase tracking-[.14em] text-[#d9ddd6] hover:-translate-y-1 hover:border-[#d9b56b]/30 hover:bg-white/[.06]">
+              <Zap className="h-4 w-4 text-[#e5c77c]" /> Explore demo
             </button>
           </div>
 
-          {/* Active Event */}
-          {hasActiveEvent && (
-            <div className="mt-6 flex justify-center">
+          {hasActiveEvent && <button onClick={onScrollToDashboard} className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/[.045] px-4 py-2 text-[10px] font-black uppercase tracking-[.12em] text-emerald-300 hover:bg-emerald-400/[.08]"><LayoutDashboard className="h-3.5 w-3.5" /> Active plan · Open command center <ArrowRight className="h-3 w-3" /></button>}
 
-              <button
-                onClick={onScrollToDashboard}
-                className="inline-flex items-center gap-2 rounded-full border border-emerald-700/30 bg-emerald-50 px-5 py-2.5 text-xs font-black text-emerald-900 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-700/50 hover:bg-emerald-400/10"
-              >
-                
-                <LayoutDashboard className="h-4 w-4 text-emerald-700" />
-
-                Active Event Loaded! — Jump to Dashboard
-
-                <ArrowRight className="h-3.5 w-3.5" />
-
-              </button>
-
-            </div>
-          )}
-
-          {/* Feature Points */}
-          <div className="mt-14 grid grid-cols-1 gap-3 sm:grid-cols-3">
-
-            {/* Overspending */}
-            <div className="flex items-center justify-center gap-2.5 rounded-2xl border border-white/[0.07] bg-white/[0.025] px-4 py-3 text-xs font-bold text-[#b8bbb3] sm:justify-start">
-              
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100">
-                <ShieldCheck className="h-4.5 w-4.5 text-emerald-300" />
-              </div>
-
-              Zero Silent Overspending
-
-            </div>
-
-            {/* Market Prices */}
-            <div className="flex items-center gap-2.5 text-sm font-bold text-[#51473d]">
-              
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#d6b36a]/10">
-                <TrendingUp className="h-4.5 w-4.5 text-[#d6b36a]" />
-              </div>
-
-              Real Market Price Ranges
-
-            </div>
-
-            {/* WhatsApp */}
-            <div className="flex items-center gap-2.5 text-sm font-bold text-[#51473d]">
-              
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100">
-                <MessageCircle className="h-4.5 w-4.5 text-emerald-800" />
-              </div>
-
-              Direct WhatsApp Quotes
-
-            </div>
-
+          <div className="mt-9 flex flex-wrap gap-5 text-[10px] font-bold text-[#747d77]">
+            <span className="inline-flex items-center gap-2"><ShieldCheck className="h-3.5 w-3.5 text-[#8fb998]" /> No silent overspending</span>
+            <span className="inline-flex items-center gap-2"><TrendingUp className="h-3.5 w-3.5 text-[#d9b56b]" /> Realistic price ranges</span>
+            <span className="inline-flex items-center gap-2"><MessageCircle className="h-3.5 w-3.5 text-[#8fb998]" /> Vendor-ready quotes</span>
           </div>
-
         </div>
 
-        {/* Bottom separator */}
-        <div className="mx-auto mt-16 max-w-5xl">
+        <div className="relative mx-auto w-full max-w-[590px] lg:mx-0 lg:ml-auto">
+          <div className="absolute -inset-5 rounded-[38px] bg-[#d9b56b]/[.045] blur-2xl" />
+          <div className="relative overflow-hidden rounded-[30px] border border-white/[.09] bg-[#0d1210]/90 shadow-[0_35px_100px_rgba(0,0,0,.42)]">
+            <div className="flex items-center justify-between border-b border-white/[.07] px-5 py-4">
+              <div className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-emerald-400" /><span className="text-[10px] font-black uppercase tracking-[.18em] text-[#87918a]">Live planning workspace</span></div>
+              <span className="rounded-full border border-[#d9b56b]/20 bg-[#d9b56b]/[.06] px-2.5 py-1 text-[9px] font-black text-[#dfc57f]">SMART ENGINE</span>
+            </div>
+            <div className="p-5 sm:p-6">
+              <div className="rounded-2xl border border-white/[.07] bg-white/[.025] p-5">
+                <div className="flex items-end justify-between gap-4">
+                  <div><p className="text-[9px] font-black uppercase tracking-[.16em] text-[#69736d]">Event budget</p><p className="mt-1 font-mono-num text-3xl font-black text-[#f4f0e7]">₹50,000</p></div>
+                  <div className="text-right"><p className="text-[9px] font-black uppercase tracking-[.16em] text-[#69736d]">50 guests</p><p className="mt-1 text-xs font-bold text-[#8fb998]">₹1,000 / guest</p></div>
+                </div>
+                <div className="mt-5 h-2 overflow-hidden rounded-full bg-white/[.06]"><div className="h-full w-[74%] rounded-full bg-gradient-to-r from-[#9c773f] via-[#e2c27a] to-[#f1d991]" /></div>
+                <div className="mt-2 flex justify-between text-[9px] font-bold text-[#68716b]"><span>74% allocated</span><span>26% buffer / flexibility</span></div>
+              </div>
 
-          <div className="h-px bg-gradient-to-r from-transparent via-[#d6b36a]/35 to-transparent" />
+              <div className="mt-4 grid grid-cols-2 gap-3">
+                <div className="hero-grid-card rounded-2xl border border-white/[.07] bg-white/[.025] p-4"><div className="flex items-center justify-between"><Wallet className="h-4 w-4 text-[#d9b56b]" /><span className="text-[9px] font-black uppercase tracking-[.14em] text-[#69736d]">Planned</span></div><p className="mt-3 font-mono-num text-xl font-black text-[#eee9df]">₹37.2k</p><p className="mt-1 text-[9px] text-[#69736d]">Across 6 categories</p></div>
+                <div className="hero-grid-card rounded-2xl border border-white/[.07] bg-white/[.025] p-4"><div className="flex items-center justify-between"><Users className="h-4 w-4 text-[#91bb98]" /><span className="text-[9px] font-black uppercase tracking-[.14em] text-[#69736d]">Guests</span></div><p className="mt-3 font-mono-num text-xl font-black text-[#eee9df]">50</p><p className="mt-1 text-[9px] text-[#69736d]">Live cost impact</p></div>
+                <div className="hero-grid-card rounded-2xl border border-white/[.07] bg-white/[.025] p-4"><div className="flex items-center justify-between"><ScanLine className="h-4 w-4 text-[#d9b56b]" /><span className="text-[9px] font-black uppercase tracking-[.14em] text-[#69736d]">Health</span></div><p className="mt-3 font-mono-num text-xl font-black text-[#91bb98]">92<span className="text-xs text-[#66716a]">/100</span></p><p className="mt-1 text-[9px] text-[#69736d]">Plan looks healthy</p></div>
+                <div className="hero-grid-card rounded-2xl border border-[#d9b56b]/15 bg-[#d9b56b]/[.045] p-4"><div className="flex items-center justify-between"><Sparkles className="h-4 w-4 text-[#e6ca83]" /><span className="text-[9px] font-black uppercase tracking-[.14em] text-[#8b7a57]">Insight</span></div><p className="mt-3 text-sm font-black text-[#e8dcc3]">Food is your priority</p><p className="mt-1 text-[9px] text-[#8b8170]">Allocation adjusted automatically</p></div>
+              </div>
 
-          <p className="mt-5 text-center text-[10px] font-black uppercase tracking-[0.28em] text-[#777c74] sm:text-xs">
-            Everything you need to plan smarter & celebrate better
-          </p>
-
+              <div className="mt-4 flex items-center justify-between rounded-2xl border border-emerald-400/15 bg-emerald-400/[.035] px-4 py-3">
+                <div className="flex items-center gap-2"><span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" /><span className="text-[10px] font-bold text-[#a2b5a5]">Budget intelligence active</span></div>
+                <span className="text-[9px] font-black uppercase tracking-[.13em] text-[#7fae87]">Ready</span>
+              </div>
+            </div>
+          </div>
         </div>
-
       </div>
-    </section>
-  );
-};
+
+      <div className="mt-14 border-t border-white/[.06] pt-7">
+        <div className="grid gap-3 sm:grid-cols-3">
+          <div className="rounded-2xl border border-white/[.06] bg-white/[.02] p-4"><p className="text-[9px] font-black uppercase tracking-[.18em] text-[#69726c]">01 · Allocate</p><p className="mt-1 text-xs font-bold text-[#c6cbc5]">Split the budget intelligently.</p></div>
+          <div className="rounded-2xl border border-white/[.06] bg-white/[.02] p-4"><p className="text-[9px] font-black uppercase tracking-[.18em] text-[#69726c]">02 · Simulate</p><p className="mt-1 text-xs font-bold text-[#c6cbc5]">See what guests and upgrades cost.</p></div>
+          <div className="rounded-2xl border border-white/[.06] bg-white/[.02] p-4"><p className="text-[9px] font-black uppercase tracking-[.18em] text-[#69726c]">03 · Execute</p><p className="mt-1 text-xs font-bold text-[#c6cbc5]">Compare vendors before you commit.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+);
 
 export { HeroSection };
