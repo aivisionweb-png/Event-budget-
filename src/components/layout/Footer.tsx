@@ -1,90 +1,27 @@
 import React from 'react';
-import { Sparkles, ShieldAlert, Heart, MapPin, Phone, MessageSquare } from 'lucide-react';
+import { Sparkles, ShieldCheck, MapPin, ArrowUpRight } from 'lucide-react';
 
-export const Footer: React.FC = () => {
-  return (
-    <footer className="bg-[#05070d] border-t border-slate-800/80 pt-16 pb-12 text-slate-400 text-sm relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-          
-          {/* Brand & Pitch */}
-          <div className="space-y-4 lg:col-span-1">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-600 to-pink-500 p-[2px]">
-                <div className="w-full h-full bg-[#0b0f19] rounded-[10px] flex items-center justify-center">
-                  <Sparkles className="w-4 h-4 text-purple-400" />
-                </div>
-              </div>
-              <span className="text-xl font-extrabold text-white tracking-tight">
-                Event<span className="text-purple-400">Budget</span>
-              </span>
-            </div>
-            <p className="text-xs text-slate-400 leading-relaxed font-medium">
-              “You set the budget. We plan the celebration.”
-            </p>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              India’s premier intelligent event-budgeting & vendor marketplace platform. Designed to eliminate stress, stop silent overspending, and deliver transparent local execution.
-            </p>
-            <div className="flex items-center gap-2 text-xs text-slate-400 pt-1">
-              <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-              <span>Pilot City: Ahmedabad, Gujarat</span>
-            </div>
+export const Footer: React.FC = () => (
+  <footer className="border-t border-white/[.07] bg-[#060807] pt-16 pb-8 text-[#89918b]">
+    <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <div className="grid gap-10 lg:grid-cols-[1.4fr_.8fr_.8fr_1fr]">
+        <div>
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#d9b56b]/25 bg-[#17130d]"><Sparkles className="h-4 w-4 text-[#e8cb83]" /></div>
+            <div><p className="text-lg font-black tracking-[-.04em] text-[#f4f0e7]">Event<span className="text-[#e5c477]">Budget</span></p><p className="text-[8px] font-black uppercase tracking-[.22em] text-[#626b65]">Plan smarter. Celebrate better.</p></div>
           </div>
-
-          {/* Quick Feature Navigation */}
-          <div>
-            <h4 className="text-white font-semibold text-sm mb-4 tracking-wider uppercase">Smart Tools</h4>
-            <ul className="space-y-2.5 text-xs">
-              <li><a href="#dashboard-section" className="hover:text-purple-400 transition-colors">Smart Budget Allocation Engine</a></li>
-              <li><a href="#planners-section" className="hover:text-purple-400 transition-colors">Food Menu & Live Counter Builder</a></li>
-              <li><a href="#planners-section" className="hover:text-purple-400 transition-colors">10+ Decor Themes & Stage Customizer</a></li>
-              <li><a href="#dashboard-section" className="hover:text-purple-400 transition-colors">Interactive Rebalance & “Fix My Budget”</a></li>
-              <li><a href="#dashboard-section" className="hover:text-purple-400 transition-colors">“Can I Add This?” Expense Simulator</a></li>
-              <li><a href="#dashboard-section" className="hover:text-purple-400 transition-colors">5-Pillar Event Health Score</a></li>
-            </ul>
-          </div>
-
-          {/* Local Marketplace Links */}
-          <div>
-            <h4 className="text-white font-semibold text-sm mb-4 tracking-wider uppercase">Ahmedabad Marketplace</h4>
-            <ul className="space-y-2.5 text-xs">
-              <li><a href="#vendors-section" className="hover:text-purple-400 transition-colors">DJ & Concert Sound (Ranip, SBR, Central)</a></li>
-              <li><a href="#vendors-section" className="hover:text-purple-400 transition-colors">Pure Veg Gujarati & Punjabi Caterers (Gurukul)</a></li>
-              <li><a href="#vendors-section" className="hover:text-purple-400 transition-colors">Theme & Stage Decorators (Bodakdev, Maninagar)</a></li>
-              <li><a href="#vendors-section" className="hover:text-purple-400 transition-colors">Candid & Drone Photographers (Vastrapur)</a></li>
-              <li><a href="#vendors-section" className="hover:text-purple-400 transition-colors">AC Party & Banquet Halls (Sindhu Bhavan)</a></li>
-              <li><a href="#vendors-section" className="hover:text-purple-400 transition-colors">Multi-Vendor Quotation Comparison</a></li>
-            </ul>
-          </div>
-
-          {/* Disclaimer Box */}
-          <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2.5">
-            <div className="flex items-center gap-2 text-amber-400 text-xs font-bold">
-              <ShieldAlert className="w-4 h-4 shrink-0" />
-              <span>Pricing & Vendor Disclaimer</span>
-            </div>
-            <p className="text-[11px] text-slate-400 leading-relaxed">
-              All shown item prices inside Food, Decoration, DJ, Photography, and Venue are estimated market ranges. Final pricing and availability depend on vendor confirmation, exact date, guest count, and location customization. Please verify directly with service providers.
-            </p>
-          </div>
-
+          <p className="mt-5 max-w-md text-sm leading-7 text-[#858e87]">A smarter operating system for event budgets — from first idea to final vendor quote.</p>
+          <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/[.07] bg-white/[.025] px-3 py-2 text-[10px] font-bold text-[#a3aaa4]"><MapPin className="h-3.5 w-3.5 text-[#d9b56b]" /> Ahmedabad pilot · India</div>
         </div>
-
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>
-            © {new Date().getFullYear()} <span className="text-slate-300 font-semibold">EventBudget</span> — Plan smarter. Celebrate better.
-          </p>
-          <div className="flex items-center gap-4">
-            <span className="inline-flex items-center gap-1 text-slate-400">
-              Crafted with <Heart className="w-3.5 h-3.5 text-pink-500 fill-pink-500" /> for Next-Gen Event Tech
-            </span>
-          </div>
+        <div><p className="text-[10px] font-black uppercase tracking-[.18em] text-[#d9b56b]">Product</p><div className="mt-4 space-y-3 text-xs"><a href="#dashboard-section" className="block hover:text-[#f4d991]">Budget command center</a><a href="#planners-section" className="block hover:text-[#f4d991]">Smart planners</a><a href="#vendors-section" className="block hover:text-[#f4d991]">Vendor marketplace</a></div></div>
+        <div><p className="text-[10px] font-black uppercase tracking-[.18em] text-[#d9b56b]">Planning</p><div className="mt-4 space-y-3 text-xs"><a href="#dashboard-section" className="block hover:text-[#f4d991]">Fix my budget</a><a href="#dashboard-section" className="block hover:text-[#f4d991]">Health score</a><a href="#dashboard-section" className="block hover:text-[#f4d991]">Guest simulator</a></div></div>
+        <div className="rounded-2xl border border-[#d9b56b]/15 bg-gradient-to-br from-[#17130d] to-[#0d1110] p-5">
+          <div className="flex items-center gap-2 text-[#e6cb87]"><ShieldCheck className="h-4 w-4" /><span className="text-[10px] font-black uppercase tracking-[.16em]">Pricing note</span></div>
+          <p className="mt-3 text-[11px] leading-6 text-[#858e87]">Market ranges are estimates. Final pricing depends on date, guest count, location and vendor confirmation.</p>
+          <a href="#hero-section" className="mt-4 inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[.14em] text-[#d9b56b]">Back to top <ArrowUpRight className="h-3 w-3" /></a>
         </div>
-
       </div>
-    </footer>
-  );
-};
+      <div className="mt-12 flex flex-col justify-between gap-3 border-t border-white/[.06] pt-6 text-[10px] text-[#626b65] sm:flex-row"><span>© {new Date().getFullYear()} EventBudget</span><span>Built for people who want the party — not the budget headache.</span></div>
+    </div>
+  </footer>
+);
