@@ -65,7 +65,7 @@ button,a,input,select,textarea{
   transition:transform .22s ease,border-color .22s ease,background .22s ease,color .22s ease,box-shadow .22s ease,opacity .22s ease;
 }
 button{-webkit-tap-highlight-color:transparent}
-button:focus-visible,a:focus-visible{outline:2px solid rgba(244,217,145,.75);outline-offset:3px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid rgba(244,217,145,.75);outline-offset:3px}
 input,textarea,select{caret-color:var(--gold-hi)}
 select,option{background:#101513;color:var(--ivory)}
 
@@ -103,10 +103,21 @@ select,option{background:#101513;color:var(--ivory)}
 @keyframes eb-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @keyframes eb-pulse{0%,100%{box-shadow:0 0 0 0 rgba(217,181,107,0)}50%{box-shadow:0 0 0 8px rgba(217,181,107,.04)}}
 
+/* Impeccable polish: consistent interaction states and accessible motion. */
+button:disabled{cursor:not-allowed;opacity:.55;transform:none!important}
+a{text-underline-offset:3px}
+input[type="range"]{accent-color:var(--gold)}
+input[type="checkbox"],input[type="radio"]{accent-color:var(--gold)}
+::placeholder{color:#68736c;opacity:1}
+section[id]{scroll-margin-top:100px}
+@media (hover:hover){
+  a:not([class*="no-hover"]):hover{color:var(--gold-hi)}
+}
 @media (max-width:768px){
   body{background-attachment:scroll}
   body::before{background-size:48px 48px}
   .glass-card{backdrop-filter:blur(15px)}
+  section[id]{scroll-margin-top:82px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
